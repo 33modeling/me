@@ -1,0 +1,133 @@
+/* Phone and tablet layout. Desktop and print use the main stylesheet. */
+@media screen and (max-width: 80rem), screen and (pointer: coarse) {
+  :root { --page-gutter: clamp(1rem, 3.2vw, 2rem); }
+  body { min-width: 20rem; }
+  .nav-mast {
+    position: sticky; top: 0; z-index: 210;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name language" "sections sections";
+    align-items: center; gap: .5rem 1rem; padding-block: .8rem 0;
+    border-bottom: 1px solid var(--color-rule);
+    background: #0c131cf5; backdrop-filter: blur(18px);
+  }
+  .mast-name { grid-area: name; margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.2; letter-spacing: -.035em; }
+  .mast-topbar { grid-area: language; }
+  .language-controls { gap: .5rem; }
+  .language-current { font-size: .75rem; }
+  .language-switch { min-height: 44px; padding: .45rem .7rem; border: 1px solid #3c5772; border-radius: .65rem; font-size: .875rem; text-decoration: none; background: #172a3e; }
+  .language-icon { font-size: 1.1em; }
+  .language-switch > span:last-child { display: none; }
+  .mast-rule { display: none; }
+  .mast-nav { grid-area: sections; display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: .4rem; min-width: 0; margin-inline: -.15rem; }
+  .section-menu-toggle { align-self: start; width: 44px; min-height: 44px; padding: .3rem; border: 1px solid #3c5772; border-radius: .6rem; background: #172a3e; color: #d4e8ff; font-family: inherit; font-size: .75rem; font-weight: 600; line-height: 1.3; cursor: pointer; }
+  .mast-nav.menu-expanded ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+  .mast-nav.menu-expanded a { justify-content: center; width: 100%; white-space: normal; text-align: center; }
+  .mast-nav.menu-expanded .section-menu-toggle { background: #294766; }
+
+  .mast-nav ul { flex-wrap: nowrap; gap: .25rem; margin: 0; padding: 0 0 .65rem; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #526f8e transparent; overscroll-behavior-x: contain; }
+  .mast-nav li { flex: 0 0 auto; }
+  .mast-nav a { min-height: 44px; padding: .6rem .8rem; border-radius: .6rem; color: #b5c4d1; font-size: .875rem; line-height: 1.3; text-decoration: none; }
+  .mast-nav a[aria-current="location"] { background: #233b55; color: #e3f0ff; }
+  .mast-nav a:hover { background: #172a3e; }
+  .page-shell > section[id], .page-shell > .profile-panel, .ledger-row[id] { scroll-margin-top: calc(var(--portfolio-nav-height, 120px) + 20px); }
+  .profile-panel { margin: 1.25rem 0 0; padding: clamp(1rem, 2.8vw, 1.75rem); border: 1px solid #2c4053; border-radius: 1rem; background: #111e2a; }
+  .profile-grid { gap: 1.5rem; }
+  .profile-photos { min-width: 0; }
+  .interview-photo img { border-radius: .65rem; aspect-ratio: 16 / 9; object-fit: cover; }
+  .interview-photo figcaption { margin-top: .6rem; }
+  .interview-photo figcaption a { font-size: .875rem; line-height: 1.6; }
+  .product-photos { gap: .75rem; margin-top: 1rem; }
+  .product-photos img { height: clamp(4.5rem, 10vw, 7.5rem); border-radius: .5rem; }
+  .product-photos figcaption { margin-top: .45rem; font-size: .8125rem; }
+  .career-summary { gap: 1rem; }
+  .career-summary li { padding-left: 1rem; }
+  .career-summary li > div { grid-template-columns: 1fr; gap: .35rem; }
+  html[data-33-interface] .career-summary h3 { font-size: 1rem; line-height: 1.5; }
+  .career-date { font-size: .8125rem; color: #92aecb; }
+  html[data-33-interface] .career-summary p { font-size: .9375rem; line-height: 1.75; }
+  .profile-links { gap: .65rem; padding-top: 1.25rem; }
+  html[data-33-interface] .profile-links a { justify-content: center; min-height: 44px; padding: .5rem .8rem; border: 1px solid #3c5772; border-radius: .6rem; font-size: .875rem; text-decoration: none; }
+  html[data-33-interface] .page-shell :is(.ledger-section, .contact-section) { margin-top: 2.5rem; padding-block: 1.5rem 0; border-top: 1px solid #52677d; }
+  html[data-33-interface] .page-shell :is(.section-lead, .profile-heading, .contact-section > h2) { margin-bottom: 1.25rem; }
+  html[data-33-interface] .page-shell :is(.section-lead h2, .profile-heading h2, .contact-section h2) { font-size: clamp(1.4rem, 3.4vw, 1.75rem); line-height: 1.4; }
+  .section-lead { gap: .45rem; }
+  .section-lead p { color: #a9bbcd; }
+  .ledger-row { grid-template-columns: 7.25rem minmax(0, 1fr); grid-template-areas: "date title" ". description" ". action"; gap: .6rem 1.25rem; padding-block: 1.4rem; align-items: start; }
+  .experience-ledger .career-detail, .award-row .award-detail { min-width: 0; }
+  .career-detail .career-affiliation { padding: .65rem .8rem; border-radius: .5rem; background: #152637; color: #c4d5e7; font-size: .875rem; line-height: 1.8; }
+  .career-detail ul { padding-inline-start: 1.15rem; }
+  .career-detail li + li { margin-top: .5rem; }
+  .ledger-row > [aria-hidden="true"] { display: none; }
+  .experience-ledger .career-role, .experience-ledger .career-joined { padding: 1.1rem; margin-block: .75rem; border: 1px solid #3d648d; border-inline-start: 4px solid #86b9f6; border-radius: .65rem; }
+  .awards-ledger .award-highlight { padding: 1.2rem; border-radius: .75rem; }
+  .award-detail dl > div { grid-template-columns: 5rem minmax(0, 1fr); gap: .35rem .75rem; }
+  .award-photos, .photo-gallery { gap: 1rem; }
+  .award-photos li, .photo-gallery li { min-width: 0; }
+  .award-photos figure, .photo-gallery figure { overflow: hidden; border: 1px solid #30465b; border-radius: .75rem; background: #142332; }
+  .award-photos img, .photo-gallery img { aspect-ratio: 16 / 10; }
+  .award-photos figcaption, .photo-gallery figcaption { margin: 0; padding: .85rem; font-size: .875rem; line-height: 1.65; }
+  .award-photos figcaption strong, .photo-gallery figcaption strong { font-size: .9375rem; }
+  .coverage-grid { gap: 1rem; }
+  .coverage-card { padding: 1.1rem; border-radius: .85rem; background: #13212f; border-color: #344b63; }
+  .coverage-thumbnail { overflow: hidden; border-radius: .5rem; }
+  html[data-33-interface] .coverage-card h4 { font-size: 1.0625rem; line-height: 1.6; }
+  .coverage-card > p { line-height: 1.75; }
+  .page-shell .media-action { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem .75rem; min-height: 48px; padding: .7rem .9rem; border: 1px solid #4a719a; border-radius: .6rem; background: #1a3551; color: #d4e8ff; white-space: normal; text-decoration: none; }
+  .page-shell .media-action:hover { background: #254967; color: #fff; }
+  .coverage-card .media-action { width: 100%; }
+  .media-action-label { min-width: 0; overflow-wrap: anywhere; }
+  .media-action-window { font-size: .75rem; }
+  .material-list { gap: 1rem; }
+  .contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  html[data-33-interface] .contact-links a { display: flex; align-items: center; min-height: 48px; min-width: 0; padding: .8rem 1rem; border: 1px solid #344b63; border-radius: .65rem; background: #13212f; font-size: .9375rem; white-space: normal; overflow-wrap: anywhere; text-decoration: none; }
+  .foot-dense { padding-block: 2rem; margin-top: 2.5rem; }
+  .section-return { display: none; }
+}
+@media screen and (min-width: 40rem) and (max-width: 56.25rem) {
+  .profile-grid { grid-template-columns: 1fr; }
+  .profile-photos { display: grid; grid-template-columns: minmax(0, 1fr) 9rem; gap: 1.25rem; align-items: center; }
+  .product-photos { grid-template-columns: 1fr; margin-top: 0; gap: .75rem; }
+  .product-photos img { height: 4.5rem; }
+  .career-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-gallery, .award-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 39.999rem) {
+  .nav-mast { gap: .4rem .5rem; padding-top: .55rem; }
+  .language-current { display: none; }
+  .mast-nav.menu-expanded ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mast-name { font-size: 1.5rem; }
+  .profile-panel { padding: 1rem; }
+  .profile-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+  .career-summary { grid-template-columns: 1fr; gap: 1.15rem; }
+  .profile-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-33-interface] .profile-links a { padding-inline: .4rem; }
+  .ledger-row, .experience-ledger .advisory-career-row, .patent-ledger .ledger-row, .awards-ledger .award-row {
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "date" "title" "description" "action"; gap: .6rem; padding-block: 1.3rem;
+  }
+  .ledger-row > :is(time, span:first-child) { font-size: .8125rem; color: #a8bfda; }
+  html[data-33-interface] .page-shell .ledger-row > strong { font-size: 1.0625rem; line-height: 1.55; }
+  .career-detail { font-size: .9375rem; line-height: 1.8; }
+  .career-detail .career-affiliation { margin-block: .1rem .75rem; font-weight: 500; }
+  .award-detail dl > div { grid-template-columns: 1fr; gap: .1rem; }
+  .award-detail dt { font-size: .8125rem; }
+  .award-detail dd, .award-contributions { font-size: .9375rem; line-height: 1.8; }
+  .photo-gallery, .award-photos { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88%; gap: .8rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #526f8e transparent; padding-bottom: .7rem; }
+  .photo-gallery li, .award-photos li { scroll-snap-align: start; }
+  .gallery-controls { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 1.1rem 0 .65rem; color: #b5c4d1; font-size: .8125rem; }
+  .gallery-controls > div { display: flex; gap: .5rem; }
+  .gallery-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #49617c; border-radius: .6rem; background: #182d42; color: #e1eeff; font: 1.5rem/1 system-ui; cursor: pointer; }
+  .gallery-controls button:disabled { opacity: .4; cursor: default; }
+  .coverage-grid, .material-list, .contact-links { grid-template-columns: 1fr; }
+  .coverage-card { padding: 1rem; }
+  .coverage-meta { font-size: .8125rem; }
+  .page-shell .ledger-row > a.media-action { width: 100%; }
+  .award-source-links .media-action { flex: 1 1 100%; }
+  .certification-card { padding: 1.1rem; border-radius: .75rem; }
+  .foot-qr { align-items: flex-start; }
+  .foot-qr-code { width: 5rem; height: 5rem; }
+  .foot-qr-links { flex: 1; min-width: 0; }
+}
+@media screen and (min-width: 40rem) { .gallery-controls { display: none; } }
+@media print { .gallery-controls { display: none; } }
+
+@media screen and (min-width: 80.001rem) and (pointer: fine), print { .section-menu-toggle { display: none; } }
