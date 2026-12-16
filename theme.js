@@ -2,7 +2,7 @@
   const root = document.documentElement;
   const key = 'minsookim.theme';
   try {
-    if (localStorage.getItem(key) === 'dark') root.dataset.theme = 'dark';
+    if (localStorage.getItem(key) === 'light') root.dataset.theme = 'light';
   } catch {}
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.querySelector('.theme-toggle');
