@@ -539,6 +539,19 @@
     overflow-wrap: anywhere;
   }
 
+  #contact .contact-links a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .25rem;
+    text-decoration: none;
+  }
+  #contact .contact-links .link-label {
+    color: var(--color-muted);
+    font-size: var(--folio-meta);
+    font-weight: 600;
+  }
+  #contact .contact-links a:hover { text-decoration: underline; }
   #contact .meeting-triggers { justify-content: flex-start; margin-bottom: 1.1rem; }
   #contact .meeting-trigger { white-space: normal; }
 

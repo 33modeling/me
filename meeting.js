@@ -355,25 +355,39 @@
     return [zonedToUtc(state.tz, y, m, 1), zonedToUtc(state.tz, next.y, next.m, 1)];
   }
 
+  let availabilityRequest = 0;
+  const hasAvailability = () => state.cache.has(monthRange().join(":"));
   async function loadBusy(force = false) {
     const [from, to] = monthRange();
     const key = `${from}:${to}`;
-    if (!force && state.cache.has(key)) return;
+    const request = ++availabilityRequest;
+    state.loadError = false;
+    if (force) state.cache.delete(key);
+    state.loading = !state.cache.has(key);
+    renderStatus();
+    if (!state.loading) return;
     await loadConfig();
-    if (!state.apiBase) { state.cache.set(key, []); renderDay(); return; }
-    state.loading = true; state.loadError = false; renderStatus();
+    if (request !== availabilityRequest) return;
+    if (!state.apiBase) {
+      state.cache.set(key, []);
+      state.loading = false;
+      renderStatus(); renderDay(); renderSide();
+      return;
+    }
     try {
       const res = await fetch(`${state.apiBase}/api/availability?from=${from}&to=${to}`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(10000) });
       if (!res.ok) throw new Error("availability " + res.status);
       const data = await res.json();
+      if (request !== availabilityRequest) return;
+      if (!Array.isArray(data.busy)) throw new Error("Invalid availability response");
       if (Number.isFinite(data.now)) state.skew = data.now - Date.now();
       state.cache.set(key, merge(Array.isArray(data.busy) ? data.busy.filter((x) => Array.isArray(x)).map((x) => [+x[0], +x[1]]) : []));
       state.offline = false;
     } catch {
+      if (request !== availabilityRequest) return;
       state.loadError = true;
-    } finally {
-      state.loading = false;
     }
+    state.loading = false;
     if (`${monthRange()[0]}:${monthRange()[1]}` === key) { dropInvalidSelection(); renderDay(); renderSide(); }
     renderStatus();
   }
@@ -384,7 +398,7 @@
     for (const [k, v] of state.cache) if (k !== `${from}:${to}`) list.push(...v);
     return merge(list);
   }
-  const isFree = (start, end) => start >= now() - 1000 && !busyList().some(([s, e]) => s < end && start < e);
+  const isFree = (start, end) => hasAvailability() && start >= now() - 1000 && !busyList().some(([s, e]) => s < end && start < e);
 
   // ── 달력 ────────────────────────────────────────────
   function shiftMonth(delta) {
@@ -494,12 +508,13 @@
     const active = document.activeElement && els.grid.contains(document.activeElement) ? document.activeElement.dataset.start : null;
     const nodes = [];
     let focusable = state.focusSlot;
+    const ready = hasAvailability();
     const firstFree = list.find(([s, e]) => isFree(s, e));
     if (focusable == null || focusable < a || focusable >= b) focusable = (state.sel && selOnDate() ? state.sel.start : null) ?? firstFree?.[0] ?? a;
     for (const [s, e] of list) {
       const past = e <= t || s < t;
       const taken = busy.some(([bs, be]) => bs < e && s < be);
-      const free = !past && !taken;
+      const free = ready && !past && !taken;
       const inSel = state.sel && s >= state.sel.start && e <= state.sel.end;
       const sp = partsOf(state.tz, s);
       const label = `${hm(state.tz, s)}`;

@@ -9,6 +9,11 @@
     document.documentElement.style.setProperty('--portfolio-nav-height', `${Math.ceil(height)}px`);
     let active = sections[0];
     for (const section of sections) if (section.getBoundingClientRect().top <= height + 40) active = section;
+    // The last section may be too short to reach the sticky header.
+    const page = document.documentElement;
+    if (sections.length && window.scrollY > 0 && window.scrollY + page.clientHeight >= page.scrollHeight - 2) {
+      active = sections[sections.length - 1];
+    }
     for (const link of links) {
       const selected = link.hash === `#${active?.id}`;
       if (selected && link.getAttribute('aria-current') !== 'location') {
