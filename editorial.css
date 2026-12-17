@@ -642,3 +642,120 @@
   .mast-topbar .language-current { display: none; }
 }
 @media print { .theme-toggle { display: none; } }
+
+/* Introduction: one calm column. No rules between rows, underlines only on hover, one type scale. */
+@media screen {
+  html #introduction { --intro-measure: 44rem; }
+  html #introduction a { text-decoration: none; }
+  html #introduction a:hover,
+  html #introduction a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+
+  html #introduction .intro-hero { align-items: start; gap: clamp(1.75rem, 5vw, 4rem); }
+
+  /* contact: label over value, no rules */
+  html #introduction .intro-contact { gap: 1.1rem; max-width: none; border: 0; }
+  html #introduction .intro-contact a {
+    display: grid; grid-template-columns: 1fr; gap: .15rem;
+    min-height: 44px; padding: 0; border: 0; align-content: center;
+  }
+  html #introduction .intro-contact-label { color: var(--color-muted); font-size: var(--folio-meta); font-weight: 500; letter-spacing: 0; }
+  html #introduction .intro-contact-value { color: var(--color-ink); font-size: 1.125rem; font-weight: 600; text-decoration: none; }
+  html #introduction .intro-contact a:hover .intro-contact-value { color: var(--color-accent); text-decoration: underline; }
+
+  html #introduction .intro-social { gap: 0 1.5rem; max-width: none; margin-top: .9rem; }
+  html #introduction .intro-social a { color: var(--color-accent); font-size: var(--folio-body); font-weight: 600; }
+
+  /* actions: two equal buttons, then two quiet text links */
+  html #introduction .intro-copy .meeting-triggers { max-width: 30rem; margin-top: 1.5rem; gap: .6rem; }
+  html #introduction .intro-copy .meeting-trigger {
+    min-height: 48px; border: 1px solid var(--color-rule); border-radius: .5rem;
+    background: var(--color-surface); color: var(--color-ink); font-size: var(--folio-ui); font-weight: 600; text-decoration: none;
+  }
+  html #introduction .intro-copy .meeting-trigger:hover { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-surface); }
+  html #introduction .intro-copy .intro-links { gap: 0 1.5rem; margin-top: .75rem; }
+  html #introduction .intro-copy .intro-links a,
+  html #introduction .intro-copy .intro-links a.intro-primary {
+    padding: 0; border-radius: 0; background: transparent; color: var(--color-accent); font-size: var(--folio-body); font-weight: 600;
+  }
+  html #introduction .intro-copy .intro-links a.intro-primary:hover { background: transparent; }
+
+  html #introduction .interview-video { border-radius: .75rem; }
+  html #introduction .interview-photo figcaption { margin-top: .75rem; }
+  html #introduction .interview-photo figcaption a { color: var(--color-muted); font-size: var(--folio-meta); }
+
+  /* overview: single column, date beside the title, whitespace instead of rules */
+  html #introduction .intro-overview { margin-top: clamp(3rem, 7vw, 5rem); padding-top: 0; border: 0; }
+  html #introduction .intro-overview h2 {
+    display: block; margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+    font-size: var(--folio-section); line-height: 1.25; letter-spacing: 0;
+  }
+  html #introduction .career-summary { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 4vw, 2.75rem); max-width: calc(8.5rem + var(--intro-measure)); }
+  html #introduction .career-summary > li {
+    display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 0; row-gap: .5rem;
+    padding: 0; border: 0;
+  }
+  html #introduction .career-summary > li > h3 {
+    grid-column: 2; grid-row: 1; margin: 0;
+    color: var(--color-ink); font-size: var(--folio-item); font-weight: 700; line-height: 1.4;
+  }
+  html #introduction .career-summary > li > div { display: contents; }
+  html #introduction .career-date {
+    grid-column: 1; grid-row: 1; padding-top: .2em;
+    color: var(--color-muted); font-size: var(--folio-ui); font-weight: 500; line-height: 1.6;
+  }
+  html #introduction .career-summary > li > div > p {
+    grid-column: 2; margin: 0;
+    color: var(--color-muted); font-size: var(--folio-body); line-height: 1.75;
+  }
+  html #introduction .overview-products { grid-column: 2; gap: .9rem; margin: .6rem 0 0; }
+  html #introduction .overview-products a { color: var(--color-accent); font-size: var(--folio-ui); font-weight: 600; line-height: 1.5; }
+  html #introduction .overview-products a::after { content: " ↗"; font-weight: 400; }
+  html #introduction .overview-products span { color: var(--color-muted); font-size: var(--folio-meta); line-height: 1.6; }
+
+  /* photos: stacked at natural shape, beside the list on wide screens */
+  html #introduction .product-photos { grid-template-columns: 1fr; gap: 1.75rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  html #introduction .product-photos img {
+    width: 100%; height: auto; aspect-ratio: auto; object-fit: contain;
+    border-radius: .6rem; background: transparent;
+  }
+  html #introduction .product-photos figcaption { margin-top: .6rem; color: var(--color-muted); font-size: var(--folio-meta); text-align: left; }
+
+  /* the same links are in the contact rows above and in the contact section */
+  html #introduction .profile-links { display: none !important; }
+}
+
+@media screen and (max-width: 47.999rem) {
+  html #introduction .career-summary > li { grid-template-columns: 1fr; row-gap: .35rem; }
+  html #introduction .career-summary > li > h3,
+  html #introduction .career-summary > li > div > p,
+  html #introduction .overview-products { grid-column: 1; }
+  html #introduction .career-summary > li > h3 { grid-row: 2; }
+  html #introduction .career-date { grid-row: 1; padding-top: 0; font-size: var(--folio-meta); }
+  html #introduction .intro-copy .meeting-triggers { grid-template-columns: 1fr; max-width: none; }
+}
+
+@media screen and (min-width: 64rem) {
+  html #introduction .intro-overview {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+    column-gap: clamp(2.5rem, 6vw, 5rem); align-items: start;
+  }
+  html #introduction .intro-overview > h2 { grid-column: 1 / -1; }
+  html #introduction .intro-overview > .career-summary { grid-column: 1; }
+  html #introduction .intro-overview > .product-photos { grid-column: 2; margin-top: .25rem; }
+}
+
+@media screen and (min-width: 48rem) and (max-width: 63.999rem) {
+  html #introduction .product-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1.25rem; }
+}
+
+@media screen {
+  html #introduction .intro-copy .meeting-triggers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  html #introduction .intro-copy .meeting-trigger { white-space: nowrap; }
+  html #introduction .intro-contact a:hover,
+  html #introduction .intro-contact a:focus-visible { text-decoration: none; }
+  html #introduction .intro-contact a:focus-visible .intro-contact-value { text-decoration: underline; text-underline-offset: .2em; }
+  html #introduction .overview-products { gap: .25rem; margin-top: 0; }
+  html #introduction .overview-products a { display: inline-flex; align-items: flex-end; min-height: 44px; }
+  html #introduction .interview-photo figcaption { margin-top: .25rem; }
+  html #introduction .interview-photo figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
+}
