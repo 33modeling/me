@@ -78,3 +78,19 @@ html #introduction #prototype-summary {
   .prototype-film figcaption span + span { padding-left: .4rem; }
   .prototype-film button:not([hidden]) { margin-left: .25rem; }
 }
+
+html #introduction .camera-location {
+  display: inline-flex; align-items: center; gap: .65rem; margin-top: 1rem;
+  padding: .35rem .85rem .35rem .4rem; min-height: 48px; border: 1px solid var(--color-rule-strong);
+  border-radius: .85rem; color: var(--color-accent); background: var(--color-surface);
+  font-weight: 650; font-size: .94rem;
+}
+html #introduction .camera-location:hover { border-color: var(--color-accent); text-decoration: none; }
+.camera-location img { display: block; width: 5.4rem; height: auto; border-radius: .5rem; }
+.prototype-film figcaption[data-location] { grid-template-columns: 51.46% 1fr auto auto; }
+@media (max-width: 560px) {
+  .prototype-film figcaption[data-location] { grid-template-columns: 40% 1fr auto auto; }
+  html #introduction .camera-location { font-size: .86rem; gap: .45rem; padding-right: .5rem; }
+  .camera-location img { width: 4.5rem; }
+  .camera-location svg { flex-shrink: 0; }
+}

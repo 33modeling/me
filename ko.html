@@ -35,9 +35,9 @@
 <script src="theme.js?v=f214977237a4"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23101a18%27/%3E%3Cpath d=%27M6 25V7L16 20 26 7V25%27 fill=%27none%27 stroke=%27%2396e1c6%27 stroke-width=%273%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E"/>
 <link rel="stylesheet" href="compact.css?v=20261222" media="screen and (max-width: 1023.98px), screen and (pointer: coarse), screen and (pointer: none)"/>
-<link rel="stylesheet" href="reel.css?v=20261222b"/>
+<link rel="stylesheet" href="reel.css?v=20261222c"/>
 <link rel="stylesheet" href="desktop.css?v=20261222" media="screen and (min-width: 1024px) and (pointer: fine)"/>
-<script defer src="desktop.js?v=20261222b"></script>
+<script defer src="desktop.js?v=20261222c"></script>
 </head>
 <body>
 <a class="skip-link" href="#content">본문으로 이동</a>
@@ -99,12 +99,17 @@
   <div class="prototype-copy">
     <p class="prototype-date">2023 · 초기 개발 시연</p>
     <h2 id="prototype-name">AI Vision Inside</h2>
-    <p id="prototype-summary">냉장고에 식품을 넣고 꺼낼 때마다 Family Hub의 식품 목록이 자동으로 바뀝니다.</p>
+    <p id="prototype-summary">카메라는 냉장실 입구 위쪽 중앙에 있습니다. 식품을 넣거나 꺼내면 Family Hub의 식품 목록이 자동으로 바뀝니다.</p>
+    <a class="camera-location" href="prototype.webp?v=2" data-lightbox data-full-width="956" data-full-height="386" aria-haspopup="dialog" aria-label="카메라 위치 보기">
+      <img src="prototype.webp?v=2" width="956" height="386" alt="오른쪽 냉장실 입구 상단의 파란 테두리가 카메라 위치입니다. 왼쪽은 카메라를 확대한 모습입니다." loading="lazy"/>
+      카메라 위치 보기
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8m-4-4v8"/></svg>
+    </a>
   </div>
   <figure>
-    <video controls playsinline muted loop preload="none" width="956" height="386" src="prototype.mp4" poster="prototype.webp" aria-label="2023 · 초기 개발 시연 · AI Vision Inside" aria-describedby="prototype-summary"></video>
+    <video controls playsinline muted loop preload="none" width="956" height="386" src="prototype.mp4?v=2" poster="prototype.webp?v=2" aria-label="2023 · 초기 개발 시연 · AI Vision Inside" aria-describedby="prototype-summary"></video>
     <figcaption>
-      <span>냉장고 내부</span><span>Family Hub 화면</span>
+      <span data-action="냉장고 내부">카메라 확대</span><span data-action="Family Hub 화면">설치 위치</span>
       <button type="button" class="demo-toggle" aria-label="시연 영상 재생" data-paused hidden></button>
       <button type="button" class="demo-expand" aria-label="영상 확대" title="영상 확대" hidden>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>

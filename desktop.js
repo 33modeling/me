@@ -28,6 +28,26 @@
       }
       reflectPlayback();
     }
+    if (expand) {
+      // The first 66 frames at 24 fps show the installation and a close-up.
+      const caption = container.querySelector('figcaption');
+      const labels = Array.from(caption.querySelectorAll('[data-action]'), node => ({
+        node, location: node.textContent, action: node.dataset.action
+      }));
+      let showingLocation;
+      function describeFrame() {
+        const atLocation = video.currentTime < 2.75;
+        if (atLocation === showingLocation) return;
+        showingLocation = atLocation;
+        caption.toggleAttribute('data-location', atLocation);
+        for (const label of labels) {
+          label.node.textContent = atLocation ? label.location : label.action;
+        }
+      }
+      describeFrame();
+      video.addEventListener('timeupdate', describeFrame);
+      video.addEventListener('seeked', describeFrame);
+    }
     if (expand && (video.requestFullscreen || video.webkitEnterFullscreen)) {
       expand.hidden = false;
       expand.addEventListener('click', async () => {
