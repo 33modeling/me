@@ -33,8 +33,10 @@
 <link rel="stylesheet" media="screen" href="editorial.css?v=db1a5cc123ab"/>
 <script src="theme.js?v=f214977237a4"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23101a18%27/%3E%3Cpath d=%27M6 25V7L16 20 26 7V25%27 fill=%27none%27 stroke=%27%2396e1c6%27 stroke-width=%273%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E"/>
-<link rel="stylesheet" href="desktop.css?v=20261221" media="screen and (min-width: 1024px) and (pointer: fine)"/>
-<script defer src="desktop.js?v=20261221"></script>
+<link rel="stylesheet" href="compact.css?v=20261222" media="screen and (max-width: 1023.98px), screen and (pointer: coarse), screen and (pointer: none)"/>
+<link rel="stylesheet" href="reel.css?v=20261222"/>
+<link rel="stylesheet" href="desktop.css?v=20261222" media="screen and (min-width: 1024px) and (pointer: fine)"/>
+<script defer src="desktop.js?v=20261222"></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -63,11 +65,13 @@
   <span class="employer">Samsung Electronics</span>
   <h2>Minsoo Kim<span aria-hidden="true">.</span></h2>
   <p class="role-title">AI Research Engineer</p>
-  <p class="statement">I build vision systems for consumer devices and study how data selection shapes post-training for AI agents and robots.</p>
 </div>
-<div class="sculpture" hidden>
-  <canvas aria-hidden="true"></canvas>
-  <button type="button" class="motion-toggle" aria-label="Pause animation" title="Pause animation" hidden></button>
+<div class="showreel">
+  <a href="https://www.youtube.com/watch?v=e4lCXk89E0U&amp;t=6s" aria-label="AI Vision Inside · Samsung outdoor campaign in New York (YouTube)" target="_blank" rel="noopener noreferrer">
+    <video muted loop playsinline preload="none" poster="vision-cover.webp" width="504" height="896" src="vision-loop.mp4" aria-hidden="true"></video>
+    <span aria-hidden="true">AI Vision Inside ↗</span>
+  </a>
+  <button type="button" class="motion-toggle" aria-label="Play video" data-paused hidden></button>
 </div>
 <div class="intro-copy">
 <address class="intro-contact" aria-label="Contact">
