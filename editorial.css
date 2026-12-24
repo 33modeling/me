@@ -745,7 +745,10 @@
 }
 
 @media screen and (min-width: 48rem) and (max-width: 63.999rem) {
-  html #introduction .product-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1.25rem; }
+  html #introduction .product-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; align-items: start; gap: 1.25rem; }
+  /* the wide photo and the reel share the third column */
+  html #introduction .product-photos > figure:nth-child(-n + 2) { grid-row: 1 / span 2; }
+  html #introduction .product-photos > figure:nth-child(n + 3) { grid-column: 3; }
 }
 
 @media screen {

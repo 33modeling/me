@@ -81,7 +81,7 @@ if (lightbox && lightboxImage && typeof lightbox.showModal === "function") {
   });
 }
 
-// Play a linked YouTube video in a dialog; without script the link opens YouTube.
+// Play a linked YouTube or Instagram video in a dialog; without script the link opens that site.
 document.querySelectorAll("a[data-video-embed]").forEach((link) => {
   if (typeof HTMLDialogElement !== "function") return;
   link.addEventListener("click", (event) => {
@@ -90,6 +90,7 @@ document.querySelectorAll("a[data-video-embed]").forEach((link) => {
     const korean = document.documentElement.lang === "ko";
     const dialog = document.createElement("dialog");
     dialog.className = "lightbox video-box";
+    if (link.dataset.videoShape === "portrait") dialog.classList.add("video-box-portrait");
     dialog.setAttribute("aria-label", link.dataset.videoTitle);
     const frame = document.createElement("iframe");
     frame.src = link.dataset.videoEmbed;
