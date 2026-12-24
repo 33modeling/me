@@ -899,8 +899,9 @@ a[aria-disabled="true"] {
 .media-action-window { display: inline-flex; align-items: center; gap: .25rem; font-size: .75rem; white-space: nowrap; }
 .external-link-icon { width: .95rem; height: .95rem; flex: 0 0 auto; }
 .media-action:hover .media-action-label { text-decoration-thickness: 2px; }
-.media-action:focus-visible, .interview-video:focus-visible { outline: 3px solid #0078d4; outline-offset: 4px; }
+.media-action:focus-visible, .interview-video:focus-visible, .article-photo:focus-visible { outline: 3px solid #0078d4; outline-offset: 4px; }
 .interview-video { position: relative; display: block; overflow: hidden; }
+.article-photo { display: block; }
 @media (forced-colors: active) {
   .media-action { color: LinkText; }
 }
