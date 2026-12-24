@@ -785,6 +785,8 @@ a[aria-disabled="true"] {
 .lightbox::backdrop { background: rgba(6, 10, 14, .88); }
 .lightbox img { display: block; width: 100%; height: auto; max-height: 92vh; object-fit: contain; }
 .lightbox-close { position: absolute; top: .5rem; right: .5rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 999px; background: rgba(16, 24, 32, .75); color: #f5f7fa; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.video-box { width: min(96vw, 80rem, calc(88vh * 16 / 9)); overflow: hidden; }
+.video-box iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .award-strip { display: grid; grid-template-columns: 1fr; gap: .65rem; margin: 1.5rem 0 0; padding: 1rem 0 0; border-top: 1px solid #354757; list-style: none; }
 .award-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 .award-photos a { display: block; background: #182430; }

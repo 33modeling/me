@@ -81,6 +81,40 @@ if (lightbox && lightboxImage && typeof lightbox.showModal === "function") {
   });
 }
 
+// Play a linked YouTube video in a dialog; without script the link opens YouTube.
+document.querySelectorAll("a[data-video-embed]").forEach((link) => {
+  if (typeof HTMLDialogElement !== "function") return;
+  link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const korean = document.documentElement.lang === "ko";
+    const dialog = document.createElement("dialog");
+    dialog.className = "lightbox video-box";
+    dialog.setAttribute("aria-label", link.dataset.videoTitle);
+    const frame = document.createElement("iframe");
+    frame.src = link.dataset.videoEmbed;
+    frame.title = link.dataset.videoTitle;
+    frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "lightbox-close";
+    close.textContent = "×";
+    close.setAttribute("aria-label", korean ? "닫기" : "Close");
+    dialog.append(frame, close);
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog || e.target === close) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      link.focus();
+    });
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+});
+
 // Patents: expand or collapse every invention at once; print shows them all.
 const patentToggle = document.querySelector(".patent-toggle");
 const patentFamilies = [...document.querySelectorAll(".patent-family details")];
