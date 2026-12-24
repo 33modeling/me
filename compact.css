@@ -65,7 +65,7 @@ html #introduction .intro-hero {
 }
 .identity .employer {
   display: flex; align-items: center; gap: .55rem; color: var(--color-accent);
-  font-size: clamp(.63rem,2.6vw,.85rem); font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  font-size: clamp(.75rem,2.6vw,.85rem); font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
 }
 .employer::before { content: ""; width: 2em; height: 2px; background: linear-gradient(90deg,var(--sky),#8476ff); }
 html #introduction .identity h2 {
@@ -168,3 +168,9 @@ html[data-theme] .page-shell .contact-section { background: linear-gradient(120d
   html #introduction .intro-social { align-self: start; }
 }
 @media (max-width: 900px) { .showreel a span { display: none; } }
+
+/* The label sits next to its icon; only the new-tab note goes to the right edge. */
+.page-shell .media-action { justify-content: flex-start; }
+.page-shell .media-action-window { margin-left: auto; }
+/* Long product names wrap inside the career text instead of running off a phone screen. */
+.page-shell .career-detail .career-affiliation a { display: inline; min-height: 0; padding: .45rem 0; font-size: inherit; white-space: normal; overflow-wrap: anywhere; }

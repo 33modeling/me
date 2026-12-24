@@ -1046,7 +1046,7 @@ a[aria-disabled="true"] {
 
 /* Professional advisory role in Other. */
 .advisory-entry { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; margin: 0 0 1.5rem; padding: 1.15rem 0; border-bottom: 1px solid var(--color-rule); }
-.advisory-entry .advisory-period, .advisory-entry h3 { color: #d9c38f; }
+.advisory-entry .advisory-period, .advisory-entry h3 { color: var(--color-ink); }
 .advisory-entry h3 { margin: 0; font-size: 1rem; line-height: 1.5; }
 .advisory-entry p { margin: 0 0 .45rem; }
 .advisory-entry .advisory-role { color: var(--color-muted); }
@@ -1054,7 +1054,7 @@ a[aria-disabled="true"] {
 
 .award-photos figcaption > a { display: inline; background: transparent; }
 .experience-ledger .advisory-career-row { grid-template-columns: 10rem minmax(0, 1fr); grid-template-areas: "date title"; row-gap: 0; }
-.experience-ledger .advisory-career-row > strong, .experience-ledger .advisory-career-row > span:first-child { color: #d9c38f; }
+.experience-ledger .advisory-career-row > strong, .experience-ledger .advisory-career-row > span:first-child { color: var(--color-ink); }
 @media (max-width: 760px) { .experience-ledger .advisory-career-row { grid-template-columns: 7rem minmax(0, 1fr); } }
 
 .coverage-thumbnail { display: block; width: 100%; margin: .7rem 0 .2rem; background: #101820; }

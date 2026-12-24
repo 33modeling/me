@@ -755,7 +755,13 @@
   html #introduction .intro-contact a:focus-visible { text-decoration: none; }
   html #introduction .intro-contact a:focus-visible .intro-contact-value { text-decoration: underline; text-underline-offset: .2em; }
   html #introduction .overview-products { gap: .25rem; margin-top: 0; }
-  html #introduction .overview-products a { display: inline-flex; align-items: flex-end; min-height: 44px; }
+  html #introduction .overview-products a { display: inline-block; min-height: 44px; padding-top: calc(44px - 1.5em); }
   html #introduction .interview-photo figcaption { margin-top: .25rem; }
   html #introduction .interview-photo figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+@media screen {
+  /* saved article captures sit inside a sentence; padding keeps the tap area without moving the line */
+  html #introduction .overview-products a.article-capture { display: inline; white-space: nowrap; min-height: 0; padding: .7rem .15rem; font-size: inherit; }
+  html #introduction .overview-products a.article-capture::after { content: none; }
 }
