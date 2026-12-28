@@ -704,6 +704,17 @@ a[aria-disabled="true"] {
 }
 
 @media print {
+  #research-map,
+  .map-shortcut,
+  .story-nav,
+  #career-timeline,
+  #world-map,
+  #impact,
+  .portfolio-more,
+  #digital-card,
+  #speaker-kit,
+  .timeline-shortcut,
+  .career-results,
   .mast-nav,
   .intro-links,
   .ledger-row a,

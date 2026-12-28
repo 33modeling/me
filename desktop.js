@@ -20,7 +20,7 @@
       button.toggleAttribute('data-paused', video.paused);
     }
     function syncPlayback() {
-      if (document.hidden || !visible || paused) {
+      if (document.hidden || !visible || paused || document.querySelector('dialog[open]')) {
         video.pause();
       } else {
         video.muted = true;
@@ -82,6 +82,9 @@
       syncPlayback();
     });
     document.addEventListener('visibilitychange', syncPlayback);
+    document.addEventListener('toggle', event => {
+      if (event.target instanceof HTMLDialogElement) syncPlayback();
+    }, true);
     reflectPlayback();
     if ('IntersectionObserver' in window) {
       const threshold = expand ? 0.5 : 0;
@@ -98,18 +101,6 @@
   attachPlayer(document.querySelector('.prototype-film'), '.demo-toggle');
 
   function mount() {
-    const header = document.querySelector('.nav-mast');
-    const returnLink = document.querySelector('.section-return');
-    const menuHash = returnLink?.hash;
-    if (returnLink) returnLink.hash = '#introduction';
-    function progress() {
-      const span = root.scrollHeight - root.clientHeight;
-      header.toggleAttribute('data-away', scrollY > 460);
-      header.style.setProperty('--read', span > 0 ? Math.min(Math.max(scrollY / span, 0), 1) : 0);
-    }
-    window.addEventListener('scroll', progress, {passive: true});
-    window.addEventListener('resize', progress);
-    progress();
     const reveals = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) {
         reveals.unobserve(entry.target);
@@ -118,12 +109,7 @@
     });
     document.querySelectorAll('.career-summary > li, .section-lead, .profile-heading, .coverage-card, .patent-family, .ledger-row, .contact-section').forEach(item => reveals.observe(item));
     return () => {
-      window.removeEventListener('scroll', progress);
-      window.removeEventListener('resize', progress);
-      if (returnLink) returnLink.hash = menuHash;
       reveals.disconnect();
-      header.style.removeProperty('--read');
-      header.removeAttribute('data-away');
       document.querySelectorAll('.folio-arrive').forEach(el => el.classList.remove('folio-arrive'));
     };
   }
