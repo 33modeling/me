@@ -1,5 +1,7 @@
 > **Before editing** · Read this guide and the [project overview](./README.md). Follow any more specific instructions along the path to each target file. Check the working tree for existing edits and identify the relevant tests before making changes.
 
+> **이 저장소의 화면 파일은 직접 고치지 않는다.** `33modeling/33modeling-site`의 `minsookim/`에서 자동으로 만든 사본이다. 내용은 그곳에서 고치고 `main`에 push하면 여기도 같게 올라온다. 만드는 방법은 그 저장소의 `scripts/public-portfolio/sync.py`에 있다. 여기서 직접 고친 파일이 있으면 자동 맞춤이 멈춘다. 이 저장소에서 고치는 것은 `*.md`, `docs/`, `assets/qr/`뿐이며, 아래 안내에서 직접 고치라는 부분보다 이 규칙이 먼저다.
+
 <!-- repo-navigation:begin -->
 # 에이전트 작업 가이드 · me
 
