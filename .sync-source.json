@@ -1,5 +1,5 @@
 {
- "source": "e77093c539103e84 7aa1348f04d6fe4b",
+ "source": "a8a8da1a64718047 7aa1348f04d6fe4b",
  "files": {
   "assets/articles/samsung-tv-plus-100m-2026-en.webp": "61d3aba361b5525f944b20491abd3e39d1ac85ad83db297bff019a0f56d8f219",
   "assets/articles/samsung-tv-plus-100m-2026-ko.webp": "ff4c5f416cd70eaed79f351fb581d78d976535cb659148b6bc931ed1030534f2",
@@ -150,6 +150,7 @@
   "resume-ko.pdf": "4966688f72b37ae532a8787d009ae0b373afb45c770acf2e7c6763a8c018acf1",
   "script.js": "0ab64e0af8a6cb48e9382b2aac1af5554def654f93194caa936db4c25f811aaa",
   "showcase.css": "b28f06e50fe7f79e0365cd1b9bc0c30a2698bd7077117cd181ea5d186bad622c",
+  "status/index.html": "bc7ec9be51d02bbcfb94d18a75ef7758599276ea82cb4210347ab21ad59dbd7d",
   "styles.css": "34ec07dd751b8f67a233479372e9567960652b963e7b718fae43b4a44b1078be",
   "theme.js": "84deb1250f278037e78ad078eb34b824c6350b98a2c3ef26e81ce0d41d87aeb5",
   "tokens.css": "aed94219f220dc5ca25145aeb7135a2c71a7fd64842be9324d37132b076738ff",

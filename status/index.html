@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>33modeling 접속 확인</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f7fb;--card:white;--fg:#162a3a;--sub:#526578;--line:#dee6ee;--ok:#006956;--bad:#b12638}
+@media(prefers-color-scheme:dark){:root{--bg:#101b28;--card:#182638;--fg:#edf4fa;--sub:#b7c7d6;--line:#364862;--ok:#77e7c7;--bad:#ff9999}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:680px;width:91%;margin:9vh auto}h1{font-size:18px;margin:0}h2{font-size:clamp(24px,5vw,36px);line-height:1.35;letter-spacing:-1px;margin:.8em 0 .4em}
+section{border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,36px);background:var(--card);margin:18px 0}
+ul{list-style:none;padding:0}li,nav{display:flex;gap:8px 15px;flex-wrap:wrap;justify-content:space-between;align-items:center}li{border-top:1px solid var(--line);padding:15px 0}li span{font-weight:600}
+button,a{font:inherit;font-weight:650;min-height:44px;padding:9px 15px;border-radius:10px;text-underline-offset:4px}button{border:none;cursor:pointer;background:#006b60;color:white}a{color:var(--ok)}p,small{color:var(--sub);font-size:15px}b{font-weight:650}.good{color:var(--ok)}.bad{color:var(--bad)}button:disabled{opacity:.65}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23101a18%27/%3E%3Cpath d=%27M6 25V7L16 20 26 7V25%27 fill=%27none%27 stroke=%27%2396e1c6%27 stroke-width=%273%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E"/>
+</head><body>
+<main>
+<h1>33modeling.pages.dev · 외부 접속 확인</h1>
+<section><div role="status"><h2 id="result">응답을 기다리고 있습니다</h2><p id="time">공개 주소 2곳을 확인합니다.</p></div>
+<ul><li><span>공개 페이지</span><b>대기 중</b></li><li><span>정적 파일</span><b>대기 중</b></li></ul>
+<nav><button type="button" id="check">다시 확인</button><a href="https://33modeling.pages.dev/">운영 사이트 열기 ↗</a></nav></section>
+<p>현재 기기에서 1분마다 공개 페이지와 정적 파일의 응답을 확인합니다. 로그인이 필요한 기능과 내부 자료의 상태는 포함하지 않습니다.</p>
+<p>두 주소 모두 열리지 않으면 다른 네트워크에서도 확인하세요. 기기의 연결이나 브라우저 설정에 따라 결과가 달라질 수 있습니다.</p>
+<noscript>자바스크립트를 켜야 검사할 수 있습니다.</noscript>
+</main>
+<script>
+const result=document.getElementById('result'), btn=document.getElementById('check');
+const labels=document.querySelectorAll('li b');
+async function probe(path,index){
+ const start=performance.now();
+ const abort=new AbortController(), timer=setTimeout(()=>abort.abort(),9000);
+ let text,ok=false;
+ try{
+  const res=await fetch('https://33modeling.pages.dev'+path,{credentials:'omit',cache:'no-store',signal:abort.signal,redirect:'error'});
+  const type=res.headers.get('Content-Type')||'';
+  if(!res.ok)text='HTTP '+res.status;
+  else{
+   if(index===0)ok=type.includes('text/html') && /<title>[^<]*(Minsoo|김민수)/i.test(await res.text());
+   else{
+    ok=type.startsWith('text/plain') && /user-agent:/i.test(await res.text());
+   }
+   text=ok?'응답 정상 · '+Math.round(performance.now()-start)+' ms':'응답 내용 불일치';
+  }
+ }catch{ text=abort.signal.aborted?'9초 초과':'접속 확인 실패'; }
+ finally{clearTimeout(timer);}
+ labels[index].textContent=text;
+ labels[index].className=ok?'good':'bad';
+ return ok;
+}
+async function refresh(){
+ if(btn.disabled||document.hidden)return;
+ btn.disabled=true;
+ result.className='';result.textContent='접속 확인 중';
+ const checks=await Promise.all(['/minsookim/','/robots.txt'].map(probe));
+ const count=checks.filter(Boolean).length;
+ result.textContent=['두 주소 모두 확인 실패','일부 주소 확인 실패','공개 주소 2곳 응답 정상'][count];
+ result.className=count===2?'good':'bad';
+ document.getElementById('time').textContent='최근 확인 '+new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST';
+ btn.disabled=false;
+}
+btn.onclick=refresh;document.addEventListener('visibilitychange',refresh);setInterval(refresh,60000);refresh();
+</script></body></html>
