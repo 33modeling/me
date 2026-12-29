@@ -885,3 +885,12 @@ html:has(#speaker-kit[open]) { overflow: hidden; }
 
 #speaker-kit .sk-address { width: 100%; max-width: 100%; min-width: 0; margin-top: 8px; padding: 8px; }
 #speaker-kit .sk-address[hidden] { display: none; }
+
+/* Local colors also work on the standalone public portfolio. */
+@media screen {
+  :root { --color-paper:#f5f5f7; --color-surface:#fff; --color-ink:#1d1d1f;
+    --color-muted:#515159; --color-rule:#d9dce2; --color-accent:#005dbb;
+    --color-focus:#005dbb; --color-selection:#dcecff; --media-radius:18px; }
+  .nav-mast a:focus-visible, main a:focus-visible { outline:3px solid var(--color-focus); outline-offset:3px; }
+  main :is(time,.year) { font-variant-numeric:tabular-nums; }
+}
