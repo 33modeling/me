@@ -2,6 +2,12 @@
 
 > **Coding agents** · Read [AGENTS.md](./AGENTS.md) before making changes. Check for more specific guidance in the directories you will edit. If your tool skips project instructions, start with `Read AGENTS.md at the repository root and any applicable subdirectory guides before editing.`
 
+Minsoo Kim의 공개 포트폴리오 사이트입니다. 경력, 수상, 특허, 논문, 발표를 소개합니다.
+
+- 사이트: https://33modeling.github.io/me/
+- 빌드가 없는 정적 사이트이며 GitHub Pages가 `main`의 맨 위 폴더를 게시합니다. 로컬에서는 `python3 -m http.server 8000`을 실행하고 `http://localhost:8000/`을 엽니다.
+- 화면 파일은 다른 저장소에서 자동으로 맞춥니다. 고치기 전에 [AGENTS.md](AGENTS.md)를 읽으세요.
+
 <!-- code-structure:begin -->
 ## Code structure
 
