@@ -80,15 +80,23 @@ function homeTheme(){
  for(let i=1;i<=10 && Math.min(contrast(accent,bg),contrast(accent,paper))<4.5;i++)accent=mix(base,ink,i/10);
  return {name,bg,paper,ink,accent,font:'korean',size:100,space:16,radius:14,art:6,motion:true,graphics:true};
 }
-function preference(path){
+// Older browsers stored a home swatch before choices received a scope. Preserve
+// the swatch and use the same scope for newly saved individual exceptions.
+function selectionScope(){
  const scope=read('scope');
+ if(typeof scope==='string'&&scope)return scope;
+ return homeTheme()?'home.legacy':null;
+}
+function preference(path){
+ const scope=selectionScope();
  const fromHome=typeof scope==='string'&&scope.startsWith('home.');
  const global=fromHome?homeTheme():read('all')??(scope?null:homeTheme());
  let site=cleanPath(path);
  let single=null;
  while(site){
   const key='path.'+site;
-  if(!scope||!global||read(key+'.scope')===scope)single=read(key);
+  // Resetting to automatic or default still starts a new selection.
+  if(!scope||read(key+'.scope')===scope)single=read(key);
   if(single!==null||site==='/'||site.split('/').length<=3)break;
   site=site.slice(0,site.slice(0,-1).lastIndexOf('/')+1);
  }
