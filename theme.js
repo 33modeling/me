@@ -36,7 +36,7 @@ const fonts={
 };
 const rootKey='baechoom.visual.1.';
 const cleanPath=raw=>{
- const path=String(raw||'/').split(/[?#]/)[0].replace(/^\/(play|games)\/([a-z0-9_-]+)$/i,'/$2/').replace(/^\/(games|play)\//,'/').replace(/index\.html$/,'');
+ const path=String(raw||'/').split(/[?#]/)[0].replace(/^\/(play|games)\/([a-z0-9_-]+)$/i,'/$2/').replace(/^\/(games|play)\//,'/').replace(/[^/]+\.html?$/i,'').replace(/^\/([\w-]+(?:\/[\w-]+)*)$/, '/$1/');
  return /^\/(?:[a-z0-9_.-]+\/)*$/i.test(path)&&!path.includes('..')?path:'/'
 };
 function check(raw){
