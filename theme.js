@@ -168,6 +168,8 @@ function bindTheme(path,css,automatic,native){
   apply();
 }
 bindTheme('/minsookim/',({bg,paper,ink,accent,buttonInk,muted,edge,face,radius,tint,mode})=>`
+      html:root[data-theme] :is(.intro-links a,.intro-links a span,.intro-social a,.meeting-trigger,.folio-find){
+        transition-property:transform,opacity,box-shadow,border-color}
       html:root[data-theme]{--color-paper:${bg};--color-surface:${paper};--color-ink:${ink};--color-muted:${muted};
         --color-rule:${edge};--color-rule-strong:${muted};--color-accent:${accent};--color-focus:${accent};
         --color-selection:${tint};--color-soft:${tint};--primary:${accent};--primary-ink:${buttonInk};
