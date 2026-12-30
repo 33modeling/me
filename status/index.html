@@ -118,15 +118,23 @@ const accessible=t=>!!check(t)&&Math.min(contrast(t.ink,t.paper),contrast(t.ink,
 const onColor=bg=>contrast(bg,'#ffffff')>contrast(bg,'#000000')?'#fff':'#000';
 
 function bindTheme(path,css,automatic,native){
-  const style=document.createElement('style');
-  style.media='screen';
-  style.id='studio-colors';
-  document.head.append(style);
+  // The community and editor disallow inline styles. Install the rules from
+  // this first-party module without changing their content security policy.
+  const sheets='adoptedStyleSheets' in document && window.CSSStyleSheet?.prototype.replaceSync;
+  const sheet=sheets?new window.CSSStyleSheet({media:'screen'}):document.createElement('style');
+  if(sheets)document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet];
+  else{sheet.media='screen';sheet.id='studio-colors';document.head.append(sheet)}
+  let applied=false;
+  function renderColors(text){
+    if(sheets)sheet.replaceSync(text);
+    else sheet.textContent=text;
+    applied=!!text;
+  }
   function apply(){
     let requested;
     try{requested=preference(path)}catch{requested=null}
     let t=requested==='original'?null:accessible(requested)?requested:automatic;
-    if(!t&&!style.textContent)return;
+    if(!t&&!applied)return;
     if(native){
       let mode;
       try{mode=localStorage.getItem(native.key)}catch{}
@@ -143,14 +151,14 @@ function bindTheme(path,css,automatic,native){
         t={...t,bg,paper,ink,accent};
       }
     }
-    if(!t){style.textContent='';return}
+    if(!t){renderColors('');return}
     const {ink,paper,bg,accent}=t;
     let muted=mix(ink,paper,.2);
     if(Math.min(contrast(muted,paper),contrast(muted,bg))<4.5)muted=ink;
-    style.textContent=css({...t,muted,face:fonts[t.font],edge:mix(ink,paper,.78),
-      tint:mix(paper,accent,.09),buttonInk:onColor(accent),mode:onColor(bg)==='#000'?'light':'dark'});
+    renderColors(css({...t,muted,face:fonts[t.font],edge:mix(ink,paper,.78),
+      tint:mix(paper,accent,.09),buttonInk:onColor(accent),mode:onColor(bg)==='#000'?'light':'dark'}));
   }
-  if(native)native.button.addEventListener('click',()=>{if(style.textContent)apply()});
+  if(native)native.button.addEventListener('click',()=>{if(applied)apply()});
   window.addEventListener('storage',e=>{
     if(e.key===null||e.key==='hub-theme'||e.key.startsWith(rootKey)||e.key===native?.key)apply();
   });

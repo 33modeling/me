@@ -1,5 +1,5 @@
 {
- "source": "8b8f3308e5488a53 7aa1348f04d6fe4b",
+ "source": "10f7c1ab2ab1d7ec 7aa1348f04d6fe4b",
  "files": {
   "assets/articles/samsung-tv-plus-100m-2026-en.webp": "61d3aba361b5525f944b20491abd3e39d1ac85ad83db297bff019a0f56d8f219",
   "assets/articles/samsung-tv-plus-100m-2026-ko.webp": "ff4c5f416cd70eaed79f351fb581d78d976535cb659148b6bc931ed1030534f2",
@@ -126,7 +126,7 @@
   "desktop.css": "ce4ac24e15ac1a92a11b18feb1561bb7c8454f558bea71cb0f3912851f3fac42",
   "desktop.js": "7115545dae3a7bb82c861582d306a530c7cf99857de66d7dfc70085362c43f28",
   "editorial.css": "f1d2fa92da3a7d57fecd491968e43723f6c844ced0b56dcdc11d8ec68a1a0376",
-  "english.html": "03a6451e4b75bc8c36e7c601fb0d59c63495353b588b72144a7c8fa534c065d6",
+  "english.html": "b5584ab90be8b692a10baccf926b84472bc3e9284ef32140288ab9ea1993b5fb",
   "fonts/optimized/SamsungOne-400-7f87e832e0698c.woff2": "7f87e832e0698c323e2cf8a81630fecbc4536b70fbd09d9cf6ab94d4d7474f2e",
   "fonts/optimized/SamsungOne-500-d2424926e12834.woff2": "d2424926e128346cd6f3724142825198408685e2d6f12662b5db31b367f4946d",
   "fonts/optimized/SamsungOne-600-6768e64ecf8f1c.woff2": "6768e64ecf8f1ca9ac3e6c8e7fdce727608b887670cdb15d00ee54a15edb721c",
@@ -134,8 +134,8 @@
   "fonts/optimized/SamsungOne-800-565be89be0ad07.woff2": "565be89be0ad075223d8023d7319243733fe6404945f310c24d7f008ebc793ea",
   "fonts/optimized/SamsungOneKorean-400-053f9057eccf83.woff2": "053f9057eccf83799622ac97a88444615a5490c42af15fbc7615520e7d38ca0c",
   "fonts/optimized/SamsungOneKorean-700-ad7a0fd2368200.woff2": "ad7a0fd236820017706767e8eed5120855321566d4f53a5e7f809a1a520b806d",
-  "index.html": "f2acd41226f615f3c54f6a713dd7ae81142857e88da19a6f12a0339ad595eaab",
-  "ko.html": "49416c309aed5f4b13eb2d611a437c72e1f06789cb99f322c94d77f369143d7f",
+  "index.html": "01556208c6d78459995a79524658bbb0bae38a4f78342cdd7af233e5c48ff8ed",
+  "ko.html": "f36d49ea6327171f0d7900b1f80adfeaa74730339ed3bbf95dcbb98dad6afe5d",
   "meeting-config.json": "7a535dbf1f1e12f18562f71e1fe20d2d4b4add801bbd6926177ddc30b9af6060",
   "meeting.css": "7319665506dc9bab7f1bdfa1b9db38d6e7b8e048bb59f0d9a87332293307f561",
   "meeting.js": "6ad9b0c2090746bda4764cb6c1dd9174d39ebe1b33f21c1f69b084468af55b77",
@@ -150,9 +150,9 @@
   "resume-ko.pdf": "4966688f72b37ae532a8787d009ae0b373afb45c770acf2e7c6763a8c018acf1",
   "script.js": "0ab64e0af8a6cb48e9382b2aac1af5554def654f93194caa936db4c25f811aaa",
   "showcase.css": "b28f06e50fe7f79e0365cd1b9bc0c30a2698bd7077117cd181ea5d186bad622c",
-  "status/index.html": "cec2e12c0f18944dd6b40cb2e98ac914d89286f070188d5fe9ecf0f2d32dcc45",
+  "status/index.html": "40c2d0d7e9fbf97abbf944da63c6cc021af41158257ccdae9bcecdff565e58a2",
   "styles.css": "34ec07dd751b8f67a233479372e9567960652b963e7b718fae43b4a44b1078be",
-  "theme.js": "e4b32b6ee38e59d81314c479e30aa1da1d068bfc475a500e16632fc3ede0fa16",
+  "theme.js": "907b8878fc4557040a7b9796e6a2cf331b4ac59cedf00537554e53b328ed7caa",
   "tokens.css": "aed94219f220dc5ca25145aeb7135a2c71a7fd64842be9324d37132b076738ff",
   "vision-cover.webp": "554de2e4fc472ff92d323529a0a751a554848f224bde632159cfc572b0211653",
   "vision-loop.mp4": "263a739364a6a9d9977db351e21b9e620f492a996e202b3c64b0f368643c5252"
