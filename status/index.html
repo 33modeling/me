@@ -72,7 +72,7 @@ const homeColors={
 function homeTheme(){
  let id;
  try{id=localStorage.getItem('hub-theme')}catch{return null}
- if(id==='system')id=globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches?'economy':'fjord-mist';
+ if(id==='system')id=globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches?'tokyo-night':'fjord-mist';
  if(!Object.hasOwn(homeColors,id))return null;
  let [name,bg,paper,ink,accent]=homeColors[id];
  const base=accent;
